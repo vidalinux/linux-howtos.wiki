@@ -334,7 +334,7 @@ check the services:
 * on nodes:
 
  netstat -tulnp | grep kube
-= referencias =
+= references =
 * https://access.redhat.com/articles/1330533
 * https://access.redhat.com/articles/1198103
 * https://access.redhat.com/articles/1353773
