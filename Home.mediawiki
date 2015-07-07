@@ -1,0 +1,3 @@
+= Welcome to the linux-howtos wiki =
+
+Check the Right menu to find out the howtos.
