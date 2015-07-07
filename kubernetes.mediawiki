@@ -1,3 +1,5 @@
+I'm using Centos7.1 Atomic Host for nodes on this howto
+
 = master configuration =
 configure hostname:
  hostname master.example.com
