@@ -1,4 +1,4 @@
-I'm using Centos7.1 Atomic Host for nodes on this howto
+I'm using Centos7.1 AtomicHost for nodes on this howto
 
 = master configuration =
 configure hostname:
