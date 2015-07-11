@@ -147,7 +147,7 @@ download import script:
 get your current pulp password:
  grep -i ^default_password /etc/pulp/server.conf
 importe the errata file:
- ./errata_import.pl --errata=errata.latest.xml --user=<admin>--password=<password>
+ ./errata_import.pl --errata=errata.latest.xml --user=<admin> --password=<password>
 
 = update katello =
 stop services
