@@ -1,0 +1,188 @@
+= instalacion katello =
+disable selinux:
+ setenforce 0 ; sed -i 's/SELINUX=enforcing/SELINUX=permissive/g' /etc/selinux/config
+set hostname:
+ hostname satellite.example.com ; echo "satellite.example.com" > /etc/hostname
+set correct hostname and ip address in /etc/hosts:
+ cat > /etc/hosts << EOF
+ 127.0.0.1 localhost.localdomain localhost
+ 10.0.68.134 satellite.example.com satellite
+ EOF
+update all:
+ yum update -y
+install needed repos script:
+ cat > /root/repos << EOF
+ yum -y localinstall http://fedorapeople.org/groups/katello/releases/yum/2.2/katello/RHEL/7Server/x86_64/katello-repos-latest.rpm
+ yum -y localinstall http://yum.theforeman.org/releases/1.8/el7/x86_64/foreman-release.rpm
+ yum -y localinstall http://yum.puppetlabs.com/puppetlabs-release-el-7.noarch.rpm
+ yum -y localinstall http://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+ yum -y install foreman-release-scl
+ EOF
+run the script: 
+ chmod +x /root/repos ; /root/repos
+fix the timezone:
+ rm -f /etc/localtime ; ln -s /usr/share/zoneinfo/America/Puerto_Rico /etc/localtime
+install ntpd:
+ yum install -y ntp ntpdate ; ntpdate -buv 192.168.25.89
+install katello and other packages:
+ yum -y install katello patch mod_passenger gutterball iptables-services
+fix iptables rules:
+ #!/bin/bash
+ 
+ echo 1 > /proc/sys/net/ipv4/ip_forward 
+ 
+ iptables -P INPUT DROP
+ iptables -F
+ 
+ # allow loopback
+ 
+ iptables -A INPUT -i lo -j ACCEPT
+ 
+ # allow our subnet
+ 
+ iptables -A INPUT -s 10.0.68.0/24 -j ACCEPT
+ 
+ # allow related,established request
+ 
+ iptables -A INPUT -m state --state RELATED,ESTABLISHED -j ACCEPT
+ 
+ # open katello ports
+ 
+ iptables -I INPUT -m state --state NEW -p tcp --dport 443 -j ACCEPT
+ iptables -I INPUT -m state --state NEW -p tcp --dport 5671 -j ACCEPT
+ iptables -I INPUT -m state --state NEW -p tcp --dport 80 -j ACCEPT
+ iptables -I INPUT -m state --state NEW -p tcp --dport 8140 -j ACCEPT
+ iptables -I INPUT -m state --state NEW -p tcp --dport 9090 -j ACCEPT
+ iptables -I INPUT -m state --state NEW -p tcp --dport 22 -j ACCEPT
+ iptables -A INPUT -p icmp -j ACCEPT
+ 
+ # allow dns request
+ 
+ iptables -A INPUT -p tcp --sport 53: -m state --state ESTABLISHED -j ACCEPT
+ iptables -A INPUT -p tcp --sport 53: -m state --state ESTABLISHED -j ACCEPT
+ iptables -A INPUT -p udp --sport 53: -m state --state ESTABLISHED -j ACCEPT
+ iptables -A INPUT -p udp --sport 53: -m state --state ESTABLISHED -j ACCEPT
+ 
+ # block anything else
+ 
+ iptables -A INPUT -j REJECT 
+update nameservers:
+ cat > /etc/resolv.conf << EOF
+ nameserver 127.0.0.1
+ nameserver 4.2.2.2
+ EOF
+make it readonly:
+ chattr +i /etc/resolv.conf
+run the installer:
+ katello-installer -v \
+ --foreman-admin-username admin \
+ --foreman-admin-password redhat \
+ --capsule-dns true \
+ --capsule-dns-interface eth0 \
+ --capsule-dns-zone example.com \
+ --capsule-dns-forwarders 4.2.2.2 \
+ --capsule-dns-reverse 68.0.10.in-addr.arpa \
+ --capsule-dhcp true \
+ --capsule-dhcp-interface eth0 \
+ --capsule-dhcp-range "10.0.68.200 10.0.68.240" \
+ --capsule-dhcp-gateway 10.0.68.1 \
+ --capsule-dhcp-nameservers 4.2.2.2 \
+ --capsule-tftp true \
+ --capsule-tftp-servername $(hostname) \
+ --capsule-puppet true \
+ --capsule-puppetca true
+if installation fails you can run second try:
+ katello-installer -v -d --certs-update-all
+or
+ katello-installer -v -d --reset
+
+= subscription-manager =
+fix the timezone:
+ rm -f /etc/localtime ; ln -s /usr/share/zoneinfo/America/Puerto_Rico /etc/localtime
+install ntpd:
+ yum install -y ntp ntpdate ; ntpdate -buv 192.168.25.89
+if you're using centos5 you need subscription-manager repo:
+ wget https://repos.fedorapeople.org/repos/candlepin/subscription-manager/epel-subscription-manager.repo \
+ -O /etc/yum.repos.d/epel-subscription-manager.repo
+install subscription-manager in client:
+ yum install subscription-manager -y
+fix hosts file:
+ cat > /etc/hosts << EOF
+ 127.0.0.1 localhost
+ `ifconfig | grep inet | head -n1 | cut -d ' ' -f10` `hostname` `hostname -s`
+ 10.0.68.135 katello.example.com
+ EOF
+install katello satellite server certificate:
+ rpm -Uvh http://katello.example.com/pub/katello-ca-consumer-latest.noarch.rpm
+subscribe to satellite:
+ subscription-manager register --org="Default_Organization" --activationkey="Updates"
+call repos on your subscription:
+ subscription-manager repos
+install katello cliente repo:
+* centos5
+ rpm -ivh https://fedorapeople.org/groups/katello/releases/yum/2.2/client/RHEL/5Server/x86_64/katello-client-repos-latest.rpm
+* centos6
+ rpm -ivh https://fedorapeople.org/groups/katello/releases/yum/2.2/client/RHEL/6Server/x86_64/katello-client-repos-latest.rpm
+* centos7
+ rpm -ivh https://fedorapeople.org/groups/katello/releases/yum/2.2/client/RHEL/7Server/x86_64/katello-client-repos-latest.rpm
+install katello-agent:
+ yum install katello-agent -y
+start service:
+ service goferd start
+
+= foreman hammer cli =
+display organization products:
+ hammer product list --organization-label Default_Organization
+delete organization product:
+ hammer product delete --name "Centos7 Updates" --organization-label Default_Organization
+= centos errata =
+install following packages:
+ yum install perl-Switch perl-Data-Dumper perl-Frontier-RPC perl-Text-Unidecode \
+ perl-XML-Simple pulp-admin-client pulp-rpm-admin-extensions -y
+download latest errata file:
+ wget -N http://cefs.steve-meier.de/errata.latest.xml
+download import script:
+ wget https://raw.githubusercontent.com/brdude/pulp_centos_errata_import/master/errata_import.pl \
+ chmod +x errata_import.pl
+get your current pulp password:
+ grep -i ^default_password /etc/pulp/server.conf
+importe the errata file:
+ ./errata_import.pl --errata=errata.latest.xml --user=<admin>--password=<password>
+
+= update katello =
+stop services
+ katello-service stop
+clean repo cache and update all:
+ yum clean all ; yum update
+perform data migration:
+ service mongod start
+ sudo -u apache pulp-manage-db
+ katello-service start
+ foreman-rake katello:reindex
+= troubleshooting =
+fix apache icons:
+ ln -s /usr/share/httpd/icons /var/www/icons
+if got errors with foreman-proxy:
+ Foreman_smartproxy[satellite.example.com]: Could not evaluate: Could not load data from https://
+then:
+ katello-installer  --certs-update-all
+if you want to remove all katello packages and deps:
+ katello-remove
+to change admin password use:
+ foreman-rake permissions:reset
+verify katello services:
+ katello-service status
+
+= references = 
+* https://github.com/brdude/pulp_centos_errata_import
+* http://www.wickedawesometech.us/2015/03/installing-foremankatello-project-on.html
+* http://www.katello.org/docs/2.2/installation/index.html
+* https://access.redhat.com/solutions/1195503
+* http://martinliu.cn/%E5%9C%A8centos-7%E4%B8%8A%E5%AE%89%E8%A3%85%E9%83%A8%E7%BD%B2katello2-2/
+* http://blog.fite.cat/2014/09/how-to-install-red-hat-satellite-6-0-with-rhel7-in-disconnected-mode
+* https://access.redhat.com/documentation/en-US/Red_Hat_Satellite/6.0/html-single/Installation_Guide/index.html
+* http://gsw-hammer.documentation.rocks/index.html
+* https://gist.github.com/omaciel/66d4c7fcb43b2f8d0963
+* http://www.katello.org/docs//user_guide/activation_keys/index.html#create-an-activation-key
+* https://github.com/Katello/katello-installer
+* https://github.com/Katello/katello-deploy
