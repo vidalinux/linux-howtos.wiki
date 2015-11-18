@@ -1,0 +1,14 @@
+by default, a lot of SELinux man pages are not available, to get them, follow these steps.
+
+install the selinux-policy-devel package:
+ yum install -y selinux-policy-devel
+Note: i find the selinux-policy-devel package name easier to remember than the policycoreutils-devel name but both give the same result.
+
+deploy the SELinux man pages:
+ sepolicy manpage -a -p /usr/share/man/man8
+update the man pages database:
+ mandb
+display the list of the new available SELinux man pages:
+ apropos _selinux
+= references =
+* https://www.youtube.com/watch?v=jz_OrnjCR_M
