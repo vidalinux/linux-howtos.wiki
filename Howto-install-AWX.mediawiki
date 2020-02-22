@@ -17,7 +17,7 @@ update your os to latest:
 install epel repo:
  yum -y install epel-release
 install packages:
- yum -y install yum-utils device-mapper-persistent-data lvm2
+ yum -y install yum-utils device-mapper-persistent-data lvm2 git wget ansible
 configure the docker-ce repo:
  yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
 install docker-ce:
@@ -28,17 +28,15 @@ set docker to start automatically at boot time:
  systemctl enable docker.service
 start the docker service:
  systemctl start docker.service
-install python-pip
- yum -y install python-pip
 install docker compose:
- pip install docker-compose
+ pip install docker-compose==1.23
 
 = install awx =
 git clone awx repository:
  git clone https://github.com/ansible/awx.git
 generate the new secret key for the awx using the openssl:
  openssl rand -hex 32
-results will be something like this:
+results should be something like this:
  5544f492ba3708caeb58e0d34d67c4a8b429efb9fa0c54e2fa1798d03dc44127
 edit intentory:
  cd awx/installer/
@@ -106,3 +104,4 @@ restart environment:
 
 = references =
 * https://github.com/ansible/awx
+* https://www.howtoforge.com/how-to-install-ansible-awx-with-nginx-reverse-proxy-on-ubuntu-1804/
