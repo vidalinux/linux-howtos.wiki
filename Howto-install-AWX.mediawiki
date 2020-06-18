@@ -3,9 +3,12 @@ install virt-customize:
  dnf -y install /usr/bin/virt-customize
 download centos8 cloud image:
  wget http://cloud.centos.org/centos/8/x86_64/images/CentOS-8-GenericCloud-8.2.2004-20200611.2.x86_64.qcow2
+copy image to another name:
  cp CentOS-8-GenericCloud-8.2.2004-20200611.2.x86_64.qcow2 CentOS-8-GenericCloud-8.2.2004-20200611.2.x86_64_100G.qcow2
 resize image:
  qemu-img resize CentOS-8-GenericCloud-8.2.2004-20200611.2.x86_64.qcow2 +100G
+expand image:
+ virt-resize --expand /dev/sda1 CentOS-8-GenericCloud-8.1.10G.x86_64.qcow2 CentOS-8-GenericCloud-8.1.100G.x86_64.qcow2
 change root password on image:
  virt-customize -a CentOS-8-GenericCloud-8.2.2004-20200611.2.x86_64.qcow2 --root-password password:mypassword
 remove cloud-init package from image:
