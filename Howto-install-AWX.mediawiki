@@ -97,6 +97,8 @@ edit /root/.awx/awxcompose/environment.sh for changes:
  RABBITMQ_PORT=5672
  AWX_ADMIN_USER=admin
  AWX_ADMIN_PASSWORD=password
+make projects directory:
+ mkdir -p /var/lib/awx/projects
 if you have contents on /var/lib/awx/projects copy then to new host:
  scp -r MY_Project/ root@192.168.25.1:/var/lib/awx/projects/
 restart docker environment:
