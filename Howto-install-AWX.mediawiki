@@ -32,6 +32,11 @@ configure ethernet interface:
  ETH0_GATEWAY="192.168.25.1"
  DNS="4.2.2.1,4.2.2.2"
  nmcli connection add con-name eth0 ipv4.method manual type ethernet ifname eth0 ipv4.addresses $ETH0/24 ipv4.gateway $ETH0_GATEWAY ipv4.dns $DNS autoconnect yes
+= install docker centos8 =
+install repo:
+ dnf config-manager --add-repo=https://download.docker.com/linux/centos/docker-ce.repo
+install docker package:
+ dnf install docker-ce --nobest -y
 = install docker =
 update your os to latest:
  yum -y update
