@@ -53,6 +53,8 @@ install docker compose:
  pip install docker-compose==1.23
 
 = install awx =
+install git:
+ dnf install git -y
 git clone awx repository:
  git clone https://github.com/ansible/awx.git
 generate the new secret key for the awx using the openssl:
