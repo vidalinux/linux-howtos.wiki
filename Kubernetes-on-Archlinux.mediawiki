@@ -15,3 +15,8 @@ create virtual machine on virt-manager then update the os:
  pacman -Syuu --noconfirm
 install packages:
  pacman -S curl docker ebtables ethtool wget unzip socat cni-plugins
+install editor:
+ pacman -Syu nano --noconfirm
+edit /etc/ssh/sshd_config:
+ PasswordAuthentication yes
+ PermitRootLogin yes
