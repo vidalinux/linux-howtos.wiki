@@ -3,3 +3,5 @@ download latest arch cloud image:
 resize image:
  cp arch-openstack-LATEST-image-bootstrap.qcow2 arch-openstack-LATEST-image-bootstrap_100G.qcow2
  qemu-img resize arch-openstack-LATEST-image-bootstrap_100G.qcow2 +99G
+expand image:
+ virt-resize --expand /dev/sda1 arch-openstack-LATEST-image-bootstrap.qcow2 resize arch-openstack-LATEST-image-bootstrap_100G.qcow2
