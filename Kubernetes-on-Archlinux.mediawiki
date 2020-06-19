@@ -5,6 +5,8 @@ resize image:
  qemu-img resize arch-openstack-LATEST-image-bootstrap_100G.qcow2 +99G
 expand image:
  virt-resize --expand /dev/sda1 arch-openstack-LATEST-image-bootstrap.qcow2 arch-openstack-LATEST-image-bootstrap_100G.qcow2
+change password:
+ virt-sysprep -a arch-openstack-LATEST-image-bootstrap_100G.qcow2 -q --root-password password:vidalinux
 uninstall cloud-init:
  virt-sysprep -a arch-openstack-LATEST-image-bootstrap_100G.qcow2 --run-command "pacman -R cloud-init --noconfirm"
 on centos copy the image to this directory:
