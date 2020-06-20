@@ -104,3 +104,5 @@ copy certifcates to seafile data ssl directory:
  cp fullchain.pem /static/kube/data/seafile/ssl/seafile.domain.com.crt
 deploy application using yaml:
  kubectl create -f seafile.yaml
+if you need to enter a container via shell use:
+ kubectl exec -it seafile-srv-697c787f5c-px7cw -- /bin/bash
