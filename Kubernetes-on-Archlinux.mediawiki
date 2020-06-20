@@ -76,3 +76,8 @@ install flannel for pod networking:
  kubectl get pods --all-namespaces
 untaint the master so you can run pods
  kubectl taint nodes --all node-role.kubernetes.io/master-
+verify everthing is ok:
+ kubectl get nodes
+if everything is ok you got this message:
+ NAME                      STATUS   ROLES    AGE     VERSION
+ kubenode1.ovoxcloud.com   Ready    master   3m45s   v1.18.4
