@@ -101,3 +101,5 @@ deploy application using yaml:
  kubectl create -f seafile.yaml
 if you need to enter a container via shell use:
  kubectl exec -it seafile-srv-697c787f5c-px7cw -- /bin/bash
+show container log:
+ kubectl logs seafile-srv-697c787f5c-px7cw 
