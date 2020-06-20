@@ -83,7 +83,7 @@ if everything is ok you got this message:
  kubenode1.ovoxcloud.com   Ready    master   3m45s   v1.18.4
 set up nginx-ingress:
  kubectl apply -f mandatory.yaml
- kubectl -n ingress-nginx patch deployment ingress-nginx-controller --patch="$(<nginx-host-networking.yaml)"
+ kubectl -n ingress-nginx patch deployment nginx-ingress-controller --patch="$(<nginx-host-networking.yaml)"
  kubectl apply -f service-nodeport.yaml
 use base64 command to encrypt ssl certificates:
  cat privkey.pem |base64 -w 0
