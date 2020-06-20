@@ -95,6 +95,8 @@ use base64 command to encrypt ssl certificates:
  cat fullchain.pem |base64 -w 0
 change name space:
  kubectl config set-context --current --namespace=seafile-app
+display pods running in current namespace:
+ kubectl get pods
 show all pods running in all namespaces:
  kubectl get pods --all-namespaces
 copy certifcates to seafile data ssl directory:
