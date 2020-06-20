@@ -40,6 +40,8 @@ installing kubeadm, kubelet, kubectl
  curl -sSL "https://raw.githubusercontent.com/kubernetes/release/${RELEASE_VERSION}/cmd/kubepkg/templates/latest/deb/kubelet/lib/systemd/system/kubelet.service" | sed "s:/usr/bin:/opt/bin:g" > /etc/systemd/system/kubelet.service
  mkdir -p /etc/systemd/system/kubelet.service.d
  curl -sSL "https://raw.githubusercontent.com/kubernetes/release/${RELEASE_VERSION}/cmd/kubepkg/templates/latest/deb/kubeadm/10-kubeadm.conf" | sed "s:/usr/bin:/opt/bin:g" > /etc/systemd/system/kubelet.service.d/10-kubeadm.conf
+create symbolic links for executables:
+ for u in $(ls|grep -v prueba > prueba|sed 'H;1h;$!d;x;s/\n/ /g' prueba); do ln -s /opt/bin/$u /usr/local/bin/$u &&  chmod +x /usr/local/bin/$u; done
 start kube cluster:
  kubeadm init --pod-network-cidr 10.234.0.0/16 --apiserver-advertise-address=0.0.0.0 --node-name vidadesktop
 to start using your cluster, you need to run the following as a regular user:
@@ -51,4 +53,3 @@ install flannel for pod networking:
  kubectl get pods --all-namespaces
 untaint the master so you can run pods
  kubectl taint nodes --all node-role.kubernetes.io/master-
-
