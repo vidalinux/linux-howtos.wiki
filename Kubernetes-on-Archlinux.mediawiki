@@ -93,3 +93,5 @@ set up nginx-ingress:
 use base64 command to encrypt ssl certificates:
  cat privkey.pem |base64 -w 0
  cat fullchain.pem |base64 -w 0
+change name space:
+ kubectl config set-context --current --namespace=seafile-app
