@@ -59,6 +59,12 @@ change your docker storage to systemd, edit /etc/docker/daemon.json:
 start and enable docker:
  systemctl start docker
  systemctl enable docker
+ensure net.bridge.bridge-nf-call-iptables is set to 1 in your sysctl config:
+ cat <<EOF > /etc/sysctl.d/k8s.conf
+ net.bridge.bridge-nf-call-ip6tables = 1
+ net.bridge.bridge-nf-call-iptables = 1
+ EOF
+ sysctl --system
 start kube cluster:
  kubeadm init --pod-network-cidr 10.234.0.0/16 --apiserver-advertise-address=0.0.0.0 --node-name vidadesktop
 to start using your cluster, you need to run the following as a regular user:
