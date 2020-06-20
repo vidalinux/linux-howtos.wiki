@@ -48,6 +48,14 @@ fix kernel on arch:
  reboot
 install docker:
  pacman -Syu docker --noconfirm
+change your docker storage to systemd, edit /etc/docker/daemon.json:
+ {
+   "exec-opts": ["native.cgroupdriver=systemd"],
+   "storage-driver": "overlay2",
+   "storage-opts": [
+     "overlay2.override_kernel_check=true"
+   ]
+ }
 start and enable docker:
  systemctl start docker
  systemctl enable docker
