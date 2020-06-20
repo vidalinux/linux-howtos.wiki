@@ -90,3 +90,6 @@ set up nginx-ingress:
        hostNetwork: true
  EOF
  kubectl -n ingress-nginx patch deployment ingress-nginx-controller --patch="$(<nginx-host-networking.yaml)"
+use base64 command to encrypt ssl certificates:
+ cat privkey.pem |base64 -w 0
+ cat fullchain.pem |base64 -w 0
