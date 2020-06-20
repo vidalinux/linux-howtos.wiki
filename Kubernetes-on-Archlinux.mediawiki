@@ -66,7 +66,7 @@ ensure net.bridge.bridge-nf-call-iptables is set to 1 in your sysctl config:
  EOF
  sysctl --system
 start kube cluster:
- kubeadm init --pod-network-cidr 10.234.0.0/16 --apiserver-advertise-address=0.0.0.0 --node-name vidadesktop
+ kubeadm init --pod-network-cidr 10.234.0.0/16 --apiserver-advertise-address=0.0.0.0 --node-name kubenode1.ovoxcloud.com
 to start using your cluster, you need to run the following as a regular user:
  mkdir -p $HOME/.kube
  cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
