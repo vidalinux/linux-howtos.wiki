@@ -44,6 +44,9 @@ create symbolic links for executables:
  for u in $(ls|grep -v prueba > prueba|sed 'H;1h;$!d;x;s/\n/ /g' prueba); do ln -s /opt/bin/$u /usr/local/bin/$u &&  chmod +x /usr/local/bin/$u; done
 install docker:
  pacman -Syu docker --noconfirm
+start and enable docker:
+ systemctl start docker
+ systemctl enable docker
 start kube cluster:
  kubeadm init --pod-network-cidr 10.234.0.0/16 --apiserver-advertise-address=0.0.0.0 --node-name vidadesktop
 to start using your cluster, you need to run the following as a regular user:
