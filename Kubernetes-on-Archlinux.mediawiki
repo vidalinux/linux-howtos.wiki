@@ -71,9 +71,8 @@ to start using your cluster, you need to run the following as a regular user:
  mkdir -p $HOME/.kube
  cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
  chown $(id -u):$(id -g) $HOME/.kube/config
-install flannel for pod networking:
- kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
- kubectl get pods --all-namespaces
+install calico for pod networking:
+ kubectl apply -f https://docs.projectcalico.org/v3.9/manifests/calico.yaml
 untaint the master so you can run pods
  kubectl taint nodes --all node-role.kubernetes.io/master-
 verify everthing is ok:
