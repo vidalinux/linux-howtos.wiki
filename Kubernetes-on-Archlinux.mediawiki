@@ -96,5 +96,5 @@ use base64 command to encrypt ssl certificates:
 change name space:
  kubectl config set-context --current --namespace=seafile-app
 copy certifcates to seafile data ssl directory:
- cp privkey.pem /static/kube/data/seafile/ssl/seafile.ovoxcloud.com.key
- cp fullchain.pem /static/kube/data/seafile/ssl/seafile.ovoxcloud.com.crt
+ cp privkey.pem /static/kube/data/seafile/ssl/seafile.domain.com.key
+ cp fullchain.pem /static/kube/data/seafile/ssl/seafile.domain.com.crt
