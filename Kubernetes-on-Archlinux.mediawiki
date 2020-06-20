@@ -81,3 +81,13 @@ verify everthing is ok:
 if everything is ok you got this message:
  NAME                      STATUS   ROLES    AGE     VERSION
  kubenode1.ovoxcloud.com   Ready    master   3m45s   v1.18.4
+set up nginx-ingress:
+ kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/master/deploy/static/mandatory.yaml
+ cat > nginx-host-networking.yaml <<EOF
+ spec:
+   template:
+     spec:
+       hostNetwork: true
+ EOF
+ kubectl -n ingress-nginx patch deployment nginx-ingress-controller --patch="$(<nginx-host-networking.yaml)"
+ kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/master/deploy/static/provider/baremetal/service-nodeport.yaml
