@@ -100,3 +100,5 @@ show all pods running in all namespaces:
 copy certifcates to seafile data ssl directory:
  cp privkey.pem /static/kube/data/seafile/ssl/seafile.domain.com.key
  cp fullchain.pem /static/kube/data/seafile/ssl/seafile.domain.com.crt
+deploy application using yaml:
+ kubectl create -f seafile.yaml
