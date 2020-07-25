@@ -13,6 +13,8 @@ uninstall cloud-init:
  virt-sysprep -a arch-openstack-LATEST-image-bootstrap_100G.qcow2 --run-command "pacman -R cloud-init --noconfirm"
 on centos copy the image to this directory:
  cd /var/lib/libvirt/images/
+configure hostname:
+ hostnamectl set-hostname kube1.ovoxcloud.com
 network configuration:
  ip addr add 192.168.75.10/24 dev eth0
  ip route add default via 192.168.75.1
