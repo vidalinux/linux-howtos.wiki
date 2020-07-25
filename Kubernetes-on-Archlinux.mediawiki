@@ -13,10 +13,17 @@ uninstall cloud-init:
  virt-sysprep -a arch-openstack-LATEST-image-bootstrap_100G.qcow2 --run-command "pacman -R cloud-init --noconfirm"
 on centos copy the image to this directory:
  cd /var/lib/libvirt/images/
+network configuration:
+ ip addr add 192.168.75.10/24 dev eth0
+ ip route add default via 192.168.75.1
+ echo "4.2.2.1" > /etc/resolv.conf
 create virtual machine on virt-manager then update the os:
  pacman -Syuu --noconfirm
 install packages:
- pacman -S curl docker ebtables ethtool wget unzip socat cni-plugins conntrack-tools
+ pacman -Sy curl docker NetworkManager ebtables ethtool wget unzip socat cni-plugins conntrack-tools
+configure networkmanager:
+ nmcli con del Wired\ connection\ 0
+ nmcli con add con-name eth0 ipv4.method manual type ethernet ifname eth0 ipv4.addresses 192.168.75.10/24 ipv4.gateway 192.168.75.1 ipv4.dns 4.2.2.1,4.2.2.2 autoconnect yes
 install editor:
  pacman -Syu nano --noconfirm
 edit /etc/ssh/sshd_config:
