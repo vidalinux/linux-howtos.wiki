@@ -31,7 +31,7 @@ create virtual machine on virt-manager then update the os:
 install packages:
  pacman -Sy --noconfirm curl docker networkmanager ebtables ethtool wget unzip socat cni-plugins conntrack-tools
 configure networkmanager:
- systemctl start NetworkManger
+ systemctl start NetworkManager
  systemctl enable NetworkManager
  nmcli con del eth0
  nmcli con del Wired\ connection\ 1
