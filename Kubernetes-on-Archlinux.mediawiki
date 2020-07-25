@@ -27,7 +27,7 @@ restart sshd service:
 create virtual machine on virt-manager then update the os:
  pacman -Syuu --noconfirm
 install packages:
- pacman -Sy curl docker NetworkManager ebtables ethtool wget unzip socat cni-plugins conntrack-tools
+ pacman -Sy --noconfirm curl docker networkmanager ebtables ethtool wget unzip socat cni-plugins conntrack-tools
 configure networkmanager:
  systemctl start NetworkManger
  systemctl enable NetworkManager
